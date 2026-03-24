@@ -21,7 +21,5 @@
 
   "embeddedLanguageFormatting": "auto",
 
-  "singleAttributePerLine": false,
-
-  "plugins": ["prettier-plugin-tailwindcss"]
+  "singleAttributePerLine": false
 }
