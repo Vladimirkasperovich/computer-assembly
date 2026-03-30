@@ -6,6 +6,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input';
 import { useActionState } from 'react';
 import { signupAction, SignupState } from '@/app/signup/actions';
+import { ErrorMessage } from '@/components/error-message';
 
 export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
   const [state, formAction] = useActionState<SignupState | null, FormData>(signupAction, null);
@@ -20,17 +21,24 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="name">Имя</FieldLabel>
-              <Input id="name" type="text" placeholder="John Doe" />
+              <Input id="name" type="text" name="name" placeholder="John Doe" required />
             </Field>
             <Field>
               <FieldLabel htmlFor="email">Email</FieldLabel>
-              <Input id="email" type="email" placeholder="example@example.com" />
+              <Input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="example@example.com"
+                required
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="password">Пароль</FieldLabel>
-              <Input id="password" type="password" />
+              <Input id="password" type="password" name="password" required />
               <FieldDescription>Пароль должен быть больше 8 символов</FieldDescription>
             </Field>
+            {state?.error && <ErrorMessage message={state.error} />}
             <FieldGroup>
               <Field>
                 <Button
